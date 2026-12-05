@@ -5,12 +5,13 @@ COPY 1password.repo /etc/yum.repos.d/1password.repo
 RUN rpm --import https://downloads.1password.com/linux/keys/1password.asc
 
 # Layer packages into the image (tailscale and vdirsyncer are in Fedora repos)
-RUN rpm-ostree install -y \
+RUN dnf5 install -y \
     tailscale \
     1password-cli \
     vdirsyncer \
     git && \
-    ostree container commit
+    dnf5 clean all && \
+    rm -rf /var/log/dnf5.log /var/cache/libdnf5 /var/lib/dnf /run/dnf
 
 # Offsite DR backup (github.com/nkbooth/homelab-backup). rustic is pinned by
 # version and digest in lockstep with that repo, so a backup tool upgrade is a
@@ -33,4 +34,4 @@ COPY files/usr/ /usr/
 # intended: a silently skipped backup is worse than a red unit.
 RUN systemctl enable homelab-backup.timer && \
     test -x /usr/bin/homelab-backup-pre && \
-    ostree container commit
+    bootc container lint
