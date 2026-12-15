@@ -1,0 +1,6 @@
+# osgiliath is a Virtuozzo KVM VPS whose display is QXL with 16M VRAM. A couple of
+# hours after boot the qxl driver starts failing TTM evictions, and the next
+# shutdown deadlocks PID 1 on the console, so staged updates never finalize.
+# Without qxl the console falls back to VGA/simpledrm and shutdown completes.
+kargs = ["rd.driver.blacklist=qxl", "modprobe.blacklist=qxl"]
+match-architectures = ["x86_64"]

@@ -13,6 +13,13 @@ Layered on top of `ghcr.io/ublue-os/ucore:stable`:
 | `vdirsyncer` | CalDAV/CardDAV sync |
 | `git` | Pulling deploy repos onto the host |
 
+## Kernel arguments
+
+[`10-no-qxl.toml`](files/usr/lib/bootc/kargs.d/10-no-qxl.toml) blacklists the `qxl` display
+driver. On this VPS it wedges a couple of hours after boot (`[TTM] Buffer eviction failed`), and
+the next shutdown then hangs PID 1 so staged updates are lost. The host's console falls back to
+VGA without it.
+
 ## Build
 
 GitHub Actions ([`build.yml`](.github/workflows/build.yml)) builds and pushes the image to
